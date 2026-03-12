@@ -43,7 +43,6 @@ export default function Navbar() {
 
           {!loading && <DesktopAuth user={user} onLogout={handleLogout} />}
 
-          {/* Mobile toggle */}
           <button
             className="md:hidden p-2 text-gray-400 hover:text-white transition-colors"
             onClick={() => setMobileOpen((o) => !o)}

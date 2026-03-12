@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { TrendingUp } from "lucide-react";
 
 export default function PopularMoviesHeader() {
   return (
@@ -8,7 +7,6 @@ export default function PopularMoviesHeader() {
         id="popular-heading"
         className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-3"
       >
-        <TrendingUp size={24} className="text-red-500" aria-hidden="true" />
         Popular Right Now
       </h2>
       <Link

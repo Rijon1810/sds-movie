@@ -10,7 +10,7 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "CineVault — Movie Watchlist",
+  title: "SDS Movies — Movie Watchlist",
   description:
     "Search for movies, view details, and save your personal watchlist.",
 };

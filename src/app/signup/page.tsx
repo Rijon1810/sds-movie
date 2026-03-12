@@ -52,13 +52,12 @@ export default function SignupPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md animate-fade-in-up">
-        {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 text-white font-bold text-2xl mb-2">
             <span className="p-2 bg-red-600 rounded-xl">
               <Film size={20} aria-hidden="true" />
             </span>
-            Cine<span className="text-red-500">Vault</span>
+            SDS<span className="text-red-500">Movies</span>
           </div>
           <h1 className="text-3xl font-bold text-white mt-4 mb-1">
             Create your account
@@ -84,7 +83,6 @@ export default function SignupPage() {
             </div>
           )}
 
-          {/* Name */}
           <div className="mb-5">
             <label
               htmlFor="name"
@@ -111,7 +109,6 @@ export default function SignupPage() {
             </div>
           </div>
 
-          {/* Email */}
           <div className="mb-5">
             <label
               htmlFor="email"
@@ -138,7 +135,6 @@ export default function SignupPage() {
             </div>
           </div>
 
-          {/* Password */}
           <div className="mb-6">
             <label
               htmlFor="password"

@@ -31,7 +31,6 @@ export default function MovieCard({
 
   return (
     <article className="group relative bg-gray-900 rounded-xl overflow-hidden border border-white/5 hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50">
-      {/* Poster */}
       <div className="relative aspect-[2/3] bg-gray-800 overflow-hidden">
         <Image
           src={posterUrl}
@@ -41,10 +40,8 @@ export default function MovieCard({
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           unoptimized
         />
-        {/* Overlay gradient */}
         <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-        {/* Rating badge */}
         <div
           className="absolute top-2 right-2 flex items-center gap-1 bg-black/70 backdrop-blur-sm px-2 py-1 rounded-full text-xs font-semibold text-yellow-400"
           aria-label={`Rating: ${rating} out of 10`}
@@ -54,7 +51,6 @@ export default function MovieCard({
         </div>
       </div>
 
-      {/* Info */}
       <div className="p-3">
         <h3 className="font-semibold text-white text-sm leading-tight line-clamp-2 mb-1">
           {movie.title}
@@ -64,7 +60,6 @@ export default function MovieCard({
           <span>{year}</span>
         </div>
 
-        {/* Actions */}
         <div className="flex gap-2">
           <Link
             href={`/movie/${movie.id}`}

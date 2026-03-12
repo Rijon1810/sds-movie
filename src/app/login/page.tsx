@@ -46,13 +46,12 @@ export default function LoginPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md animate-fade-in-up">
-        {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 text-white font-bold text-2xl mb-2">
             <span className="p-2 bg-red-600 rounded-xl">
               <Film size={20} aria-hidden="true" />
             </span>
-            Cine<span className="text-red-500">Vault</span>
+            SDS<span className="text-red-500">Movies</span>
           </div>
           <h1 className="text-3xl font-bold text-white mt-4 mb-1">
             Welcome back
@@ -62,7 +61,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Demo hint */}
         <div className="mb-6 p-4 bg-blue-900/20 border border-blue-800/40 rounded-xl text-xs text-blue-300">
           <strong>Demo account:</strong> demo@example.com / demo123
         </div>
@@ -83,7 +81,6 @@ export default function LoginPage() {
             </div>
           )}
 
-          {/* Email */}
           <div className="mb-5">
             <label
               htmlFor="email"
@@ -110,7 +107,6 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {/* Password */}
           <div className="mb-6">
             <label
               htmlFor="password"
