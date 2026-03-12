@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { Search, Bookmark } from 'lucide-react';
+import Link from "next/link";
+import { Search, Bookmark } from "lucide-react";
 
 export default function HeroCTA() {
   return (
