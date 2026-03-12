@@ -3,6 +3,11 @@
 import { useState, useCallback } from 'react';
 import { WatchlistItem } from '@/types';
 import { useAuth } from '@/context/AuthContext';
+import {
+  getWatchlist,
+  addToWatchlist as addAction,
+  removeFromWatchlist as removeAction,
+} from '@/actions/watchlistActions';
 
 export function useWatchlist() {
   const { user } = useAuth();
@@ -13,37 +18,30 @@ export function useWatchlist() {
     if (!user) return;
     setLoadingWatchlist(true);
     try {
-      const res = await fetch('/api/watchlist');
-      if (res.ok) {
-        const data = await res.json();
-        setWatchlist(data.watchlist ?? []);
-      }
+      const items = await getWatchlist();
+      setWatchlist(items);
+    } catch {
+      // silent — user stays on page
     } finally {
       setLoadingWatchlist(false);
     }
   }, [user]);
 
   const addToWatchlist = async (item: Omit<WatchlistItem, 'addedAt'>) => {
-    const res = await fetch('/api/watchlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(item),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      setWatchlist(data.watchlist ?? []);
+    try {
+      const items = await addAction(item);
+      setWatchlist(items);
+    } catch {
+      // silent
     }
   };
 
   const removeFromWatchlist = async (id: number) => {
-    const res = await fetch('/api/watchlist', {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      setWatchlist(data.watchlist ?? []);
+    try {
+      const items = await removeAction(id);
+      setWatchlist(items);
+    } catch {
+      // silent
     }
   };
 

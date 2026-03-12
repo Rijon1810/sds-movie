@@ -10,6 +10,7 @@ import SearchEmpty from '@/components/search/SearchEmpty';
 import { Movie } from '@/types';
 import { useAuth } from '@/context/AuthContext';
 import { useWatchlist } from '@/lib/useWatchlist';
+import { fetchPopularMovies, searchMovies } from '@/actions/movieActions';
 
 export default function SearchPage() {
   const { user } = useAuth();
@@ -30,8 +31,7 @@ export default function SearchPage() {
     (async () => {
       setLoading(true);
       try {
-        const res = await fetch('/api/movies/search');
-        const data = await res.json();
+        const data = await fetchPopularMovies();
         setMovies(data.results ?? []);
         setTotalResults(data.total_results ?? 0);
       } catch {
@@ -47,9 +47,7 @@ export default function SearchPage() {
     setError('');
     setHasSearched(true);
     try {
-      const res = await fetch(`/api/movies/search?query=${encodeURIComponent(searchQuery)}`);
-      if (!res.ok) throw new Error('Search failed');
-      const data = await res.json();
+      const data = await searchMovies(searchQuery);
       setMovies(data.results ?? []);
       setTotalResults(data.total_results ?? 0);
     } catch {

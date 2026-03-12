@@ -7,6 +7,7 @@ import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 import { Movie } from '@/types';
 import { useAuth } from '@/context/AuthContext';
 import { useWatchlist } from '@/lib/useWatchlist';
+import { fetchMovieById } from '@/actions/movieActions';
 import MovieBackdrop from '@/components/movie/MovieBackdrop';
 import MoviePoster from '@/components/movie/MoviePoster';
 import MovieMeta from '@/components/movie/MovieMeta';
@@ -34,9 +35,7 @@ export default function MovieDetailPage() {
     (async () => {
       setLoading(true);
       try {
-        const res = await fetch(`/api/movies/detail?id=${id}`);
-        if (!res.ok) throw new Error('Movie not found');
-        const data = await res.json();
+        const data = await fetchMovieById(id);
         setMovie(data);
       } catch {
         setError('Movie not found or failed to load.');

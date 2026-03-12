@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { fetchCurrentUser, loginUser, signupUser, logoutUser } from '@/actions/authActions';
 
 interface User {
   id: string;
@@ -24,13 +25,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const fetchMe = useCallback(async () => {
     try {
-      const res = await fetch('/api/auth/me');
-      if (res.ok) {
-        const data = await res.json();
-        setUser(data.user ?? null);
-      } else {
-        setUser(null);
-      }
+      const user = await fetchCurrentUser();
+      setUser(user);
     } catch {
       setUser(null);
     } finally {
@@ -43,33 +39,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [fetchMe]);
 
   const login = async (email: string, password: string) => {
-    const res = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
-    const data = await res.json();
-    if (data.success) {
-      setUser(data.user);
-    }
+    const data = await loginUser(email, password);
+    if (data.success) setUser(data.user);
     return { success: data.success, message: data.message };
   };
 
   const signup = async (name: string, email: string, password: string) => {
-    const res = await fetch('/api/auth/signup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password }),
-    });
-    const data = await res.json();
-    if (data.success) {
-      setUser(data.user);
-    }
+    const data = await signupUser(name, email, password);
+    if (data.success) setUser(data.user);
     return { success: data.success, message: data.message };
   };
 
   const logout = async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
+    await logoutUser();
     setUser(null);
   };
 
