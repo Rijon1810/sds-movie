@@ -77,7 +77,7 @@ export default function MovieCard({
                 inWatchlist
                   ? "bg-green-600/20 text-green-400 border border-green-600/40 hover:bg-red-600/20 hover:text-red-400 hover:border-red-600/40"
                   : "bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10 hover:text-white",
-                isAuthRequired && "opacity-50 cursor-not-allowed",
+                isAuthRequired ? "opacity-50 cursor-not-allowed" : "cursor-pointer",
               )}
               aria-label={
                 inWatchlist
