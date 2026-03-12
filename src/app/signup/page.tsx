@@ -10,7 +10,6 @@ import {
   UserPlus,
   Eye,
   EyeOff,
-  Film,
   AlertCircle,
   Loader2,
 } from "lucide-react";
@@ -54,17 +53,11 @@ export default function SignupPage() {
       <div className="w-full max-w-md animate-fade-in-up">
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 text-white font-bold text-2xl mb-2">
-            <span className="p-2 bg-red-600 rounded-xl">
-              <Film size={20} aria-hidden="true" />
-            </span>
             SDS<span className="text-red-500">Movies</span>
           </div>
           <h1 className="text-3xl font-bold text-white mt-4 mb-1">
             Create your account
           </h1>
-          <p className="text-gray-500 text-sm">
-            Free forever. No credit card required.
-          </p>
         </div>
 
         <form
@@ -103,7 +96,7 @@ export default function SignupPage() {
                 onChange={(e) => setName(e.target.value)}
                 required
                 autoComplete="name"
-                placeholder="Anthony Russo"
+                placeholder="Md. Rokibul Hasan"
                 className="w-full pl-10 pr-4 py-3 bg-gray-800 border border-white/10 rounded-xl text-white placeholder-gray-600 text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
               />
             </div>
@@ -129,7 +122,7 @@ export default function SignupPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                placeholder="you@example.com"
+                placeholder="rijonstack@gmail.com"
                 className="w-full pl-10 pr-4 py-3 bg-gray-800 border border-white/10 rounded-xl text-white placeholder-gray-600 text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
               />
             </div>

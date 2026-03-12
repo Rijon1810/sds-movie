@@ -9,7 +9,6 @@ import {
   LogIn,
   Eye,
   EyeOff,
-  Film,
   AlertCircle,
   Loader2,
 } from "lucide-react";
@@ -48,9 +47,6 @@ export default function LoginPage() {
       <div className="w-full max-w-md animate-fade-in-up">
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 text-white font-bold text-2xl mb-2">
-            <span className="p-2 bg-red-600 rounded-xl">
-              <Film size={20} aria-hidden="true" />
-            </span>
             SDS<span className="text-red-500">Movies</span>
           </div>
           <h1 className="text-3xl font-bold text-white mt-4 mb-1">
@@ -59,10 +55,6 @@ export default function LoginPage() {
           <p className="text-gray-500 text-sm">
             Log in to access your watchlist
           </p>
-        </div>
-
-        <div className="mb-6 p-4 bg-blue-900/20 border border-blue-800/40 rounded-xl text-xs text-blue-300">
-          <strong>Demo account:</strong> demo@example.com / demo123
         </div>
 
         <form
