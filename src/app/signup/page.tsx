@@ -1,41 +1,51 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { Mail, Lock, User, UserPlus, Eye, EyeOff, Film, AlertCircle, Loader2 } from 'lucide-react';
-import { useAuth } from '@/context/AuthContext';
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  Mail,
+  Lock,
+  User,
+  UserPlus,
+  Eye,
+  EyeOff,
+  Film,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 export default function SignupPage() {
   const { user, signup } = useAuth();
   const router = useRouter();
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (user) router.replace('/search');
+    if (user) router.replace("/search");
   }, [user, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
     if (!name.trim() || !email.trim() || !password) return;
     if (password.length < 6) {
-      setError('Password must be at least 6 characters.');
+      setError("Password must be at least 6 characters.");
       return;
     }
     setLoading(true);
     const result = await signup(name.trim(), email.trim(), password);
     setLoading(false);
     if (result.success) {
-      router.push('/search');
+      router.push("/search");
     } else {
-      setError(result.message ?? 'Signup failed. Please try again.');
+      setError(result.message ?? "Signup failed. Please try again.");
     }
   };
 
@@ -50,8 +60,12 @@ export default function SignupPage() {
             </span>
             Cine<span className="text-red-500">Vault</span>
           </div>
-          <h1 className="text-3xl font-bold text-white mt-4 mb-1">Create your account</h1>
-          <p className="text-gray-500 text-sm">Free forever. No credit card required.</p>
+          <h1 className="text-3xl font-bold text-white mt-4 mb-1">
+            Create your account
+          </h1>
+          <p className="text-gray-500 text-sm">
+            Free forever. No credit card required.
+          </p>
         </div>
 
         <form
@@ -61,7 +75,10 @@ export default function SignupPage() {
           aria-label="Sign up form"
         >
           {error && (
-            <div className="flex items-center gap-2 p-3 bg-red-900/20 border border-red-900/40 rounded-lg text-red-400 text-sm mb-6" role="alert">
+            <div
+              className="flex items-center gap-2 p-3 bg-red-900/20 border border-red-900/40 rounded-lg text-red-400 text-sm mb-6"
+              role="alert"
+            >
               <AlertCircle size={16} aria-hidden="true" />
               {error}
             </div>
@@ -69,11 +86,18 @@ export default function SignupPage() {
 
           {/* Name */}
           <div className="mb-5">
-            <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
+            <label
+              htmlFor="name"
+              className="block text-sm font-medium text-gray-300 mb-2"
+            >
               Full name
             </label>
             <div className="relative">
-              <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" aria-hidden="true" />
+              <User
+                size={16}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                aria-hidden="true"
+              />
               <input
                 id="name"
                 type="text"
@@ -89,11 +113,18 @@ export default function SignupPage() {
 
           {/* Email */}
           <div className="mb-5">
-            <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-gray-300 mb-2"
+            >
               Email address
             </label>
             <div className="relative">
-              <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" aria-hidden="true" />
+              <Mail
+                size={16}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                aria-hidden="true"
+              />
               <input
                 id="email"
                 type="email"
@@ -109,15 +140,24 @@ export default function SignupPage() {
 
           {/* Password */}
           <div className="mb-6">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-gray-300 mb-2"
+            >
               Password
-              <span className="text-gray-600 font-normal ml-1">(min. 6 characters)</span>
+              <span className="text-gray-600 font-normal ml-1">
+                (min. 6 characters)
+              </span>
             </label>
             <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" aria-hidden="true" />
+              <Lock
+                size={16}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                aria-hidden="true"
+              />
               <input
                 id="password"
-                type={showPass ? 'text' : 'password'}
+                type={showPass ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -130,9 +170,13 @@ export default function SignupPage() {
                 type="button"
                 onClick={() => setShowPass((s) => !s)}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
-                aria-label={showPass ? 'Hide password' : 'Show password'}
+                aria-label={showPass ? "Hide password" : "Show password"}
               >
-                {showPass ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                {showPass ? (
+                  <EyeOff size={16} aria-hidden="true" />
+                ) : (
+                  <Eye size={16} aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
@@ -147,13 +191,16 @@ export default function SignupPage() {
             ) : (
               <UserPlus size={18} aria-hidden="true" />
             )}
-            {loading ? 'Creating account…' : 'Create Account'}
+            {loading ? "Creating account…" : "Create Account"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
-          Already have an account?{' '}
-          <Link href="/login" className="text-red-400 hover:text-red-300 font-medium underline underline-offset-2">
+          Already have an account?{" "}
+          <Link
+            href="/login"
+            className="text-red-400 hover:text-red-300 font-medium underline underline-offset-2"
+          >
             Sign in
           </Link>
         </p>

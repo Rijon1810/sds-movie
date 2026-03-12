@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { Bookmark, BookmarkCheck, Loader2, Play } from 'lucide-react';
-import { User } from '@/types';
+import Link from "next/link";
+import { Bookmark, BookmarkCheck, Loader2, Play } from "lucide-react";
+import { User } from "@/types";
 
 interface Props {
   user: User | null;
@@ -12,7 +12,13 @@ interface Props {
   onToggle: () => void;
 }
 
-export default function MovieActions({ user, movieTitle, inWatchlist, toggling, onToggle }: Props) {
+export default function MovieActions({
+  user,
+  movieTitle,
+  inWatchlist,
+  toggling,
+  onToggle,
+}: Props) {
   return (
     <div className="flex flex-wrap gap-3">
       {user ? (
@@ -21,8 +27,8 @@ export default function MovieActions({ user, movieTitle, inWatchlist, toggling, 
           disabled={toggling}
           className={`flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm transition-all duration-200 ${
             inWatchlist
-              ? 'bg-green-600/20 text-green-400 border border-green-600/40 hover:bg-red-600/20 hover:text-red-400 hover:border-red-600/40'
-              : 'bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-900/30'
+              ? "bg-green-600/20 text-green-400 border border-green-600/40 hover:bg-red-600/20 hover:text-red-400 hover:border-red-600/40"
+              : "bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-900/30"
           } disabled:opacity-60 disabled:cursor-not-allowed`}
           aria-label={
             inWatchlist
@@ -37,7 +43,7 @@ export default function MovieActions({ user, movieTitle, inWatchlist, toggling, 
           ) : (
             <Bookmark size={16} aria-hidden="true" />
           )}
-          {inWatchlist ? 'Saved to Watchlist' : 'Add to Watchlist'}
+          {inWatchlist ? "Saved to Watchlist" : "Add to Watchlist"}
         </button>
       ) : (
         <Link

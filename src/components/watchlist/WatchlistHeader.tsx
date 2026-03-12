@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { Bookmark, Search } from 'lucide-react';
+import Link from "next/link";
+import { Bookmark, Search } from "lucide-react";
 
 interface Props {
   count: number;
@@ -15,7 +15,9 @@ export default function WatchlistHeader({ count, loading }: Props) {
           My Watchlist
         </h1>
         <p className="text-gray-500 text-sm">
-          {loading ? 'Loading…' : `${count} ${count === 1 ? 'movie' : 'movies'} saved`}
+          {loading
+            ? "Loading…"
+            : `${count} ${count === 1 ? "movie" : "movies"} saved`}
         </p>
       </div>
 

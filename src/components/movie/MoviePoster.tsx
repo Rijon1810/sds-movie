@@ -1,5 +1,5 @@
-import Image from 'next/image';
-import { TMDB_IMAGE_BASE } from '@/lib/tmdb';
+import Image from "next/image";
+import { TMDB_IMAGE_BASE } from "@/lib/tmdb";
 
 interface Props {
   posterPath: string | null;
@@ -7,7 +7,9 @@ interface Props {
 }
 
 export default function MoviePoster({ posterPath, title }: Props) {
-  const src = posterPath ? `${TMDB_IMAGE_BASE}${posterPath}` : '/placeholder-movie.svg';
+  const src = posterPath
+    ? `${TMDB_IMAGE_BASE}${posterPath}`
+    : "/placeholder-movie.svg";
 
   return (
     <div className="flex-shrink-0 w-48 sm:w-56 mx-auto sm:mx-0">

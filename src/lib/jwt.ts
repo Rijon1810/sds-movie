@@ -1,14 +1,18 @@
-import { SignJWT, jwtVerify } from 'jose';
+import { SignJWT, jwtVerify } from "jose";
 
 const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET ?? 'super-secret-dev-key-change-in-prod'
+  process.env.JWT_SECRET ?? "super-secret-dev-key-change-in-prod",
 );
 
-export async function signToken(payload: { userId: string; email: string; name: string }) {
+export async function signToken(payload: {
+  userId: string;
+  email: string;
+  name: string;
+}) {
   return new SignJWT(payload)
-    .setProtectedHeader({ alg: 'HS256' })
+    .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime('7d')
+    .setExpirationTime("7d")
     .sign(JWT_SECRET);
 }
 

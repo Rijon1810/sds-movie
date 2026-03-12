@@ -1,36 +1,45 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { Mail, Lock, LogIn, Eye, EyeOff, Film, AlertCircle, Loader2 } from 'lucide-react';
-import { useAuth } from '@/context/AuthContext';
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  Mail,
+  Lock,
+  LogIn,
+  Eye,
+  EyeOff,
+  Film,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
   const { user, login } = useAuth();
   const router = useRouter();
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (user) router.replace('/search');
+    if (user) router.replace("/search");
   }, [user, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
     if (!email.trim() || !password) return;
     setLoading(true);
     const result = await login(email.trim(), password);
     setLoading(false);
     if (result.success) {
-      router.push('/search');
+      router.push("/search");
     } else {
-      setError(result.message ?? 'Login failed. Please try again.');
+      setError(result.message ?? "Login failed. Please try again.");
     }
   };
 
@@ -45,8 +54,12 @@ export default function LoginPage() {
             </span>
             Cine<span className="text-red-500">Vault</span>
           </div>
-          <h1 className="text-3xl font-bold text-white mt-4 mb-1">Welcome back</h1>
-          <p className="text-gray-500 text-sm">Log in to access your watchlist</p>
+          <h1 className="text-3xl font-bold text-white mt-4 mb-1">
+            Welcome back
+          </h1>
+          <p className="text-gray-500 text-sm">
+            Log in to access your watchlist
+          </p>
         </div>
 
         {/* Demo hint */}
@@ -61,7 +74,10 @@ export default function LoginPage() {
           aria-label="Login form"
         >
           {error && (
-            <div className="flex items-center gap-2 p-3 bg-red-900/20 border border-red-900/40 rounded-lg text-red-400 text-sm mb-6" role="alert">
+            <div
+              className="flex items-center gap-2 p-3 bg-red-900/20 border border-red-900/40 rounded-lg text-red-400 text-sm mb-6"
+              role="alert"
+            >
               <AlertCircle size={16} aria-hidden="true" />
               {error}
             </div>
@@ -69,11 +85,18 @@ export default function LoginPage() {
 
           {/* Email */}
           <div className="mb-5">
-            <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-gray-300 mb-2"
+            >
               Email address
             </label>
             <div className="relative">
-              <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" aria-hidden="true" />
+              <Mail
+                size={16}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                aria-hidden="true"
+              />
               <input
                 id="email"
                 type="email"
@@ -89,14 +112,21 @@ export default function LoginPage() {
 
           {/* Password */}
           <div className="mb-6">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-gray-300 mb-2"
+            >
               Password
             </label>
             <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" aria-hidden="true" />
+              <Lock
+                size={16}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+                aria-hidden="true"
+              />
               <input
                 id="password"
-                type={showPass ? 'text' : 'password'}
+                type={showPass ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -108,9 +138,13 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => setShowPass((s) => !s)}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
-                aria-label={showPass ? 'Hide password' : 'Show password'}
+                aria-label={showPass ? "Hide password" : "Show password"}
               >
-                {showPass ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+                {showPass ? (
+                  <EyeOff size={16} aria-hidden="true" />
+                ) : (
+                  <Eye size={16} aria-hidden="true" />
+                )}
               </button>
             </div>
           </div>
@@ -125,13 +159,16 @@ export default function LoginPage() {
             ) : (
               <LogIn size={18} aria-hidden="true" />
             )}
-            {loading ? 'Signing in…' : 'Sign In'}
+            {loading ? "Signing in…" : "Sign In"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
-          Don&apos;t have an account?{' '}
-          <Link href="/signup" className="text-red-400 hover:text-red-300 font-medium underline underline-offset-2">
+          Don&apos;t have an account?{" "}
+          <Link
+            href="/signup"
+            className="text-red-400 hover:text-red-300 font-medium underline underline-offset-2"
+          >
             Sign up free
           </Link>
         </p>

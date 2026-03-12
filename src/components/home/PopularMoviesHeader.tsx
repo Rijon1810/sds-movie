@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { TrendingUp } from 'lucide-react';
+import Link from "next/link";
+import { TrendingUp } from "lucide-react";
 
 export default function PopularMoviesHeader() {
   return (

@@ -11,7 +11,8 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   title: "CineVault — Movie Watchlist",
-  description: "Search for movies, view details, and save your personal watchlist.",
+  description:
+    "Search for movies, view details, and save your personal watchlist.",
 };
 
 export default function RootLayout({
@@ -21,12 +22,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} antialiased bg-gray-950 text-gray-100 min-h-screen`}>
+      <body
+        className={`${geistSans.variable} antialiased bg-gray-950 text-gray-100 min-h-screen`}
+      >
         <AuthProvider>
           <Navbar />
-          <main className="pt-16">
-            {children}
-          </main>
+          <main className="pt-16">{children}</main>
         </AuthProvider>
       </body>
     </html>

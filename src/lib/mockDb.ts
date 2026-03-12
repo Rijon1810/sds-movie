@@ -1,11 +1,11 @@
-import { User, WatchlistItem } from '@/types';
+import { User, WatchlistItem } from "@/types";
 
 const users: User[] = [
   {
-    id: '1',
-    email: 'demo@example.com',
-    name: 'Demo User',
-    password: '$2b$10$XK9gj4v.hzKUzQpOnkko2OaShXY4/HeTfoKbEPKKy1J1rqsvHjgZm',
+    id: "1",
+    email: "demo@example.com",
+    name: "Demo User",
+    password: "$2b$10$XK9gj4v.hzKUzQpOnkko2OaShXY4/HeTfoKbEPKKy1J1rqsvHjgZm",
   },
 ];
 
@@ -23,7 +23,11 @@ export function getUserById(id: string): User | undefined {
   return users.find((u) => u.id === id);
 }
 
-export function createUser(email: string, name: string, hashedPassword: string): User {
+export function createUser(
+  email: string,
+  name: string,
+  hashedPassword: string,
+): User {
   const user: User = {
     id: Date.now().toString(),
     email,

@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useState, useCallback } from 'react';
-import { WatchlistItem } from '@/types';
-import { useAuth } from '@/context/AuthContext';
+import { useState, useCallback } from "react";
+import { WatchlistItem } from "@/types";
+import { useAuth } from "@/context/AuthContext";
 import {
   getWatchlist,
   addToWatchlist as addAction,
   removeFromWatchlist as removeAction,
-} from '@/actions/watchlistActions';
+} from "@/actions/watchlistActions";
 
 export function useWatchlist() {
   const { user } = useAuth();
@@ -26,23 +26,29 @@ export function useWatchlist() {
     }
   }, [user]);
 
-  const addToWatchlist = async (item: Omit<WatchlistItem, 'addedAt'>) => {
+  const addToWatchlist = async (item: Omit<WatchlistItem, "addedAt">) => {
     try {
       const items = await addAction(item);
       setWatchlist(items);
-    } catch {
-    }
+    } catch {}
   };
 
   const removeFromWatchlist = async (id: number) => {
     try {
       const items = await removeAction(id);
       setWatchlist(items);
-    } catch {
-    }
+    } catch {}
   };
 
-  const isInWatchlist = (id: number) => watchlist.some((item) => item.id === id);
+  const isInWatchlist = (id: number) =>
+    watchlist.some((item) => item.id === id);
 
-  return { watchlist, loadingWatchlist, fetchWatchlist, addToWatchlist, removeFromWatchlist, isInWatchlist };
+  return {
+    watchlist,
+    loadingWatchlist,
+    fetchWatchlist,
+    addToWatchlist,
+    removeFromWatchlist,
+    isInWatchlist,
+  };
 }

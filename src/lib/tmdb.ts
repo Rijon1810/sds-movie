@@ -1,12 +1,12 @@
-import { Movie, SearchResponse } from '@/types';
+import { Movie, SearchResponse } from "@/types";
 
-const TMDB_BASE = 'https://api.themoviedb.org/3';
-export const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w500';
-export const TMDB_BACKDROP_BASE = 'https://image.tmdb.org/t/p/w1280';
+const TMDB_BASE = "https://api.themoviedb.org/3";
+export const TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
+export const TMDB_BACKDROP_BASE = "https://image.tmdb.org/t/p/w1280";
 
 function apiKey() {
   const key = process.env.TMDB_API_KEY;
-  if (!key) throw new Error('TMDB_API_KEY is not set in .env.local');
+  if (!key) throw new Error("TMDB_API_KEY is not set in .env.local");
   return key;
 }
 

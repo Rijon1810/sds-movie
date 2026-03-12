@@ -5,12 +5,17 @@ interface Props {
   runtime?: number;
 }
 
-export default function MovieStats({ rating, voteCount, year, runtime }: Props) {
+export default function MovieStats({
+  rating,
+  voteCount,
+  year,
+  runtime,
+}: Props) {
   const stats = [
-    { label: 'Rating', value: `${rating}/10` },
-    { label: 'Votes', value: voteCount.toLocaleString() },
-    { label: 'Year', value: String(year) },
-    { label: 'Runtime', value: runtime ? `${runtime} min` : 'N/A' },
+    { label: "Rating", value: `${rating}/10` },
+    { label: "Votes", value: voteCount.toLocaleString() },
+    { label: "Year", value: String(year) },
+    { label: "Runtime", value: runtime ? `${runtime} min` : "N/A" },
   ];
 
   return (

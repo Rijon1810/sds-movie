@@ -1,5 +1,5 @@
-import HeroHeadline from '@/components/home/hero/HeroHeadline';
-import HeroCTA from '@/components/home/hero/HeroCTA';
+import HeroHeadline from "@/components/home/hero/HeroHeadline";
+import HeroCTA from "@/components/home/hero/HeroCTA";
 
 export default function Hero() {
   return (

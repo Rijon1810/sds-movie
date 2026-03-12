@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { LogIn, LogOut, User } from 'lucide-react';
+import Link from "next/link";
+import { LogIn, LogOut, User } from "lucide-react";
 
 interface DesktopAuthProps {
   user: { name: string } | null;

@@ -9,7 +9,10 @@ export default function RatingBar({ ratingPercent }: Props) {
         <span>Audience Score</span>
         <span>{ratingPercent}%</span>
       </div>
-      <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden" aria-hidden="true">
+      <div
+        className="h-1.5 bg-gray-800 rounded-full overflow-hidden"
+        aria-hidden="true"
+      >
         <div
           className="h-full bg-gradient-to-r from-red-600 to-yellow-500 rounded-full transition-all duration-700"
           style={{ width: `${ratingPercent}%` }}

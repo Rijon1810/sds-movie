@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import { LogIn, LogOut, User, LucideIcon } from 'lucide-react';
-import clsx from 'clsx';
+import Link from "next/link";
+import { LogIn, LogOut, User, LucideIcon } from "lucide-react";
+import clsx from "clsx";
 
 interface NavLink {
   href: string;
@@ -28,8 +28,8 @@ export default function MobileMenu({
   return (
     <div
       className={clsx(
-        'md:hidden border-t border-white/5 bg-gray-950/95 backdrop-blur-md overflow-hidden transition-all duration-300',
-        open ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+        "md:hidden border-t border-white/5 bg-gray-950/95 backdrop-blur-md overflow-hidden transition-all duration-300",
+        open ? "max-h-80 opacity-100" : "max-h-0 opacity-0",
       )}
       aria-hidden={!open}
     >
@@ -40,10 +40,10 @@ export default function MobileMenu({
             href={href}
             onClick={onClose}
             className={clsx(
-              'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200',
+              "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200",
               pathname === href
-                ? 'bg-white/10 text-white'
-                : 'text-gray-400 hover:text-white hover:bg-white/5'
+                ? "bg-white/10 text-white"
+                : "text-gray-400 hover:text-white hover:bg-white/5",
             )}
           >
             <Icon size={18} aria-hidden="true" />

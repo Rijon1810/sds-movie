@@ -1,5 +1,5 @@
-import Image from 'next/image';
-import { TMDB_BACKDROP_BASE } from '@/lib/tmdb';
+import Image from "next/image";
+import { TMDB_BACKDROP_BASE } from "@/lib/tmdb";
 
 interface Props {
   backdropPath: string | null;
@@ -9,7 +9,10 @@ export default function MovieBackdrop({ backdropPath }: Props) {
   if (!backdropPath) return null;
 
   return (
-    <div className="relative h-[40vh] sm:h-[50vh] overflow-hidden" aria-hidden="true">
+    <div
+      className="relative h-[40vh] sm:h-[50vh] overflow-hidden"
+      aria-hidden="true"
+    >
       <Image
         src={`${TMDB_BACKDROP_BASE}${backdropPath}`}
         alt=""

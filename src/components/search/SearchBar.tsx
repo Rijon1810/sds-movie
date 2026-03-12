@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Search } from 'lucide-react';
+import { Search } from "lucide-react";
 
 interface Props {
   query: string;
@@ -18,7 +18,11 @@ export default function SearchBar({
   onSubmit,
 }: Props) {
   return (
-    <form onSubmit={onSubmit} className="mb-10 animate-fade-in-up" role="search">
+    <form
+      onSubmit={onSubmit}
+      className="mb-10 animate-fade-in-up"
+      role="search"
+    >
       <div className="relative max-w-2xl">
         <label htmlFor="movie-search" className="sr-only">
           Search for movies
@@ -53,7 +57,7 @@ export default function SearchBar({
             className="text-red-400 hover:text-red-300 underline underline-offset-2"
           >
             Log in
-          </a>{' '}
+          </a>{" "}
           to save movies to your watchlist.
         </p>
       )}

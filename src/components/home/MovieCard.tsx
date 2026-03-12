@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import { Star, Plus, Check, Calendar } from 'lucide-react';
-import { Movie } from '@/types';
-import { TMDB_IMAGE_BASE } from '@/lib/tmdb';
-import clsx from 'clsx';
+import Image from "next/image";
+import Link from "next/link";
+import { Star, Plus, Check, Calendar } from "lucide-react";
+import { Movie } from "@/types";
+import { TMDB_IMAGE_BASE } from "@/lib/tmdb";
+import clsx from "clsx";
 
 interface MovieCardProps {
   movie: Movie;
@@ -22,10 +22,12 @@ export default function MovieCard({
 }: MovieCardProps) {
   const posterUrl = movie.poster_path
     ? `${TMDB_IMAGE_BASE}${movie.poster_path}`
-    : '/placeholder-movie.svg';
+    : "/placeholder-movie.svg";
 
-  const year = movie.release_date ? new Date(movie.release_date).getFullYear() : 'N/A';
-  const rating = movie.vote_average ? movie.vote_average.toFixed(1) : 'N/A';
+  const year = movie.release_date
+    ? new Date(movie.release_date).getFullYear()
+    : "N/A";
+  const rating = movie.vote_average ? movie.vote_average.toFixed(1) : "N/A";
 
   return (
     <article className="group relative bg-gray-900 rounded-xl overflow-hidden border border-white/5 hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50">
@@ -76,21 +78,25 @@ export default function MovieCard({
               onClick={() => onWatchlistToggle(movie)}
               disabled={isAuthRequired}
               className={clsx(
-                'flex items-center gap-1 text-xs font-medium py-2 px-3 rounded-lg transition-all duration-200',
+                "flex items-center gap-1 text-xs font-medium py-2 px-3 rounded-lg transition-all duration-200",
                 inWatchlist
-                  ? 'bg-green-600/20 text-green-400 border border-green-600/40 hover:bg-red-600/20 hover:text-red-400 hover:border-red-600/40'
-                  : 'bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10 hover:text-white',
-                isAuthRequired && 'opacity-50 cursor-not-allowed'
+                  ? "bg-green-600/20 text-green-400 border border-green-600/40 hover:bg-red-600/20 hover:text-red-400 hover:border-red-600/40"
+                  : "bg-white/5 text-gray-400 border border-white/10 hover:bg-white/10 hover:text-white",
+                isAuthRequired && "opacity-50 cursor-not-allowed",
               )}
-              aria-label={inWatchlist ? `Remove ${movie.title} from watchlist` : `Add ${movie.title} to watchlist`}
-              title={isAuthRequired ? 'Log in to add to watchlist' : undefined}
+              aria-label={
+                inWatchlist
+                  ? `Remove ${movie.title} from watchlist`
+                  : `Add ${movie.title} to watchlist`
+              }
+              title={isAuthRequired ? "Log in to add to watchlist" : undefined}
             >
               {inWatchlist ? (
                 <Check size={12} aria-hidden="true" />
               ) : (
                 <Plus size={12} aria-hidden="true" />
               )}
-              {inWatchlist ? 'Saved' : 'Save'}
+              {inWatchlist ? "Saved" : "Save"}
             </button>
           )}
         </div>

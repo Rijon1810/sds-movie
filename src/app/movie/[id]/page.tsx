@@ -1,30 +1,36 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
-import { Movie } from '@/types';
-import { useAuth } from '@/context/AuthContext';
-import { useWatchlist } from '@/hooks/useWatchlist';
-import { fetchMovieById } from '@/actions/movieActions';
-import MovieBackdrop from '@/components/movie/MovieBackdrop';
-import MoviePoster from '@/components/movie/MoviePoster';
-import MovieMeta from '@/components/movie/MovieMeta';
-import MovieGenres from '@/components/movie/MovieGenres';
-import RatingBar from '@/components/movie/RatingBar';
-import MovieActions from '@/components/movie/MovieActions';
-import MovieStats from '@/components/movie/MovieStats';
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft, Loader2, AlertCircle } from "lucide-react";
+import { Movie } from "@/types";
+import { useAuth } from "@/context/AuthContext";
+import { useWatchlist } from "@/hooks/useWatchlist";
+import { fetchMovieById } from "@/actions/movieActions";
+import MovieBackdrop from "@/components/movie/MovieBackdrop";
+import MoviePoster from "@/components/movie/MoviePoster";
+import MovieMeta from "@/components/movie/MovieMeta";
+import MovieGenres from "@/components/movie/MovieGenres";
+import RatingBar from "@/components/movie/RatingBar";
+import MovieActions from "@/components/movie/MovieActions";
+import MovieStats from "@/components/movie/MovieStats";
 
 export default function MovieDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { user } = useAuth();
-  const { watchlist, fetchWatchlist, addToWatchlist, removeFromWatchlist, isInWatchlist } = useWatchlist();
+  const {
+    watchlist,
+    fetchWatchlist,
+    addToWatchlist,
+    removeFromWatchlist,
+    isInWatchlist,
+  } = useWatchlist();
 
   const [movie, setMovie] = useState<Movie | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [toggling, setToggling] = useState(false);
 
   useEffect(() => {
@@ -38,7 +44,7 @@ export default function MovieDetailPage() {
         const data = await fetchMovieById(id);
         setMovie(data);
       } catch {
-        setError('Movie not found or failed to load.');
+        setError("Movie not found or failed to load.");
       } finally {
         setLoading(false);
       }
@@ -64,8 +70,15 @@ export default function MovieDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[calc(100vh-4rem)]" role="status">
-        <Loader2 size={40} className="text-red-500 animate-spin" aria-hidden="true" />
+      <div
+        className="flex items-center justify-center min-h-[calc(100vh-4rem)]"
+        role="status"
+      >
+        <Loader2
+          size={40}
+          className="text-red-500 animate-spin"
+          aria-hidden="true"
+        />
         <span className="ml-3 text-gray-400">Loading movie…</span>
       </div>
     );
@@ -74,7 +87,11 @@ export default function MovieDetailPage() {
   if (error || !movie) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-        <AlertCircle size={48} className="mx-auto text-red-500 mb-4" aria-hidden="true" />
+        <AlertCircle
+          size={48}
+          className="mx-auto text-red-500 mb-4"
+          aria-hidden="true"
+        />
         <h1 className="text-2xl font-bold text-white mb-3">Movie Not Found</h1>
         <p className="text-gray-400 mb-8">{error}</p>
         <Link
@@ -89,9 +106,11 @@ export default function MovieDetailPage() {
   }
 
   const inWatchlist = isInWatchlist(movie.id);
-  const rating = movie.vote_average?.toFixed(1) ?? 'N/A';
+  const rating = movie.vote_average?.toFixed(1) ?? "N/A";
   const ratingPercent = Math.round((movie.vote_average / 10) * 100);
-  const year = movie.release_date ? new Date(movie.release_date).getFullYear() : 'N/A';
+  const year = movie.release_date
+    ? new Date(movie.release_date).getFullYear()
+    : "N/A";
 
   return (
     <article className="min-h-[calc(100vh-4rem)]">
@@ -103,7 +122,11 @@ export default function MovieDetailPage() {
           className="flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-8 transition-colors group"
           aria-label="Go back"
         >
-          <ArrowLeft size={16} className="group-hover:-translate-x-0.5 transition-transform" aria-hidden="true" />
+          <ArrowLeft
+            size={16}
+            className="group-hover:-translate-x-0.5 transition-transform"
+            aria-hidden="true"
+          />
           Back
         </button>
 
@@ -115,7 +138,9 @@ export default function MovieDetailPage() {
               {movie.title}
             </h1>
             {movie.tagline && (
-              <p className="text-gray-500 italic text-sm mb-4">&ldquo;{movie.tagline}&rdquo;</p>
+              <p className="text-gray-500 italic text-sm mb-4">
+                &ldquo;{movie.tagline}&rdquo;
+              </p>
             )}
 
             <MovieMeta
@@ -131,8 +156,12 @@ export default function MovieDetailPage() {
 
             {movie.overview && (
               <div className="mb-8">
-                <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">Plot</h2>
-                <p className="text-gray-300 leading-relaxed text-sm">{movie.overview}</p>
+                <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                  Plot
+                </h2>
+                <p className="text-gray-300 leading-relaxed text-sm">
+                  {movie.overview}
+                </p>
               </div>
             )}
 

@@ -1,5 +1,5 @@
-import { Movie } from '@/types';
-import MovieCard from '@/components/home/MovieCard';
+import { Movie } from "@/types";
+import MovieCard from "@/components/home/MovieCard";
 
 interface Props {
   movies: Movie[];
@@ -9,7 +9,7 @@ export default function MoviesGrid({ movies }: Props) {
   if (!movies.length) {
     return (
       <p className="text-gray-500 text-sm py-10 text-center">
-        Could not load movies. Check your API key in{' '}
+        Could not load movies. Check your API key in{" "}
         <code className="text-gray-400">.env.local</code>.
       </p>
     );

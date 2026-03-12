@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { verifyToken } from '@/lib/jwt';
-import { getUserById } from '@/lib/mockDb';
+import { NextRequest, NextResponse } from "next/server";
+import { verifyToken } from "@/lib/jwt";
+import { getUserById } from "@/lib/mockDb";
 
 export async function GET(request: NextRequest) {
   try {
-    const token = request.cookies.get('auth_token')?.value;
+    const token = request.cookies.get("auth_token")?.value;
     if (!token) {
       return NextResponse.json({ success: false, user: null }, { status: 401 });
     }

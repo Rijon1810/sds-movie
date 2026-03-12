@@ -1,9 +1,9 @@
-import { getPopularMovies } from '@/lib/tmdb';
-import Hero from '@/components/home/hero/Hero';
-import PopularMovies from '@/components/home/PopularMovies';
+import { getPopularMovies } from "@/lib/tmdb";
+import Hero from "@/components/home/hero/Hero";
+import PopularMovies from "@/components/home/PopularMovies";
 
 export default async function HomePage() {
-  let movies: Awaited<ReturnType<typeof getPopularMovies>>['results'] = [];
+  let movies: Awaited<ReturnType<typeof getPopularMovies>>["results"] = [];
   try {
     const data = await getPopularMovies();
     movies = data.results ?? [];
@@ -18,5 +18,3 @@ export default async function HomePage() {
     </div>
   );
 }
-
-

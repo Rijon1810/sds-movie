@@ -43,7 +43,7 @@ export interface SearchResponse {
 
 export interface AuthResponse {
   success: boolean;
-  user?: Omit<User, 'password'>;
+  user?: Omit<User, "password">;
   token?: string;
   message?: string;
 }

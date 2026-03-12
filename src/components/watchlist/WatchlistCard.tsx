@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import { Star, Calendar, Trash2 } from 'lucide-react';
-import { TMDB_IMAGE_BASE } from '@/lib/tmdb';
-import { WatchlistItem } from '@/types';
+import Image from "next/image";
+import Link from "next/link";
+import { Star, Calendar, Trash2 } from "lucide-react";
+import { TMDB_IMAGE_BASE } from "@/lib/tmdb";
+import { WatchlistItem } from "@/types";
 
 interface Props {
   item: WatchlistItem;
@@ -14,9 +14,11 @@ interface Props {
 export default function WatchlistCard({ item, onRemove }: Props) {
   const posterUrl = item.poster_path
     ? `${TMDB_IMAGE_BASE}${item.poster_path}`
-    : '/placeholder-movie.svg';
-  const year = item.release_date ? new Date(item.release_date).getFullYear() : 'N/A';
-  const rating = item.vote_average?.toFixed(1) ?? 'N/A';
+    : "/placeholder-movie.svg";
+  const year = item.release_date
+    ? new Date(item.release_date).getFullYear()
+    : "N/A";
+  const rating = item.vote_average?.toFixed(1) ?? "N/A";
 
   return (
     <article className="flex gap-4 bg-gray-900 rounded-xl p-4 border border-white/5 hover:border-white/15 transition-all duration-300 group">
