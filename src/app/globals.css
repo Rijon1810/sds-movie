@@ -124,3 +124,23 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Hero poster-grid scroll */
+@keyframes heroScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-scroll-1 {
+  animation: heroScroll 40s linear infinite;
+}
+.hero-scroll-2 {
+  animation: heroScroll 50s linear infinite reverse;
+}
+.hero-scroll-3 {
+  animation: heroScroll 45s linear infinite;
+}
