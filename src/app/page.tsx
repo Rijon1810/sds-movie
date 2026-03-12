@@ -1,6 +1,6 @@
 import { getPopularMovies } from '@/lib/tmdb';
-import Hero from '@/components/Hero';
-import PopularMovies from '@/components/PopularMovies';
+import Hero from '@/components/home/Hero';
+import PopularMovies from '@/components/home/PopularMovies';
 
 export default async function HomePage() {
   let movies: Awaited<ReturnType<typeof getPopularMovies>>['results'] = [];

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Loader2, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
-import MovieCard from '@/components/MovieCard';
+import MovieCard from '@/components/home/MovieCard';
 import SearchHeader from '@/components/search/SearchHeader';
 import SearchBar from '@/components/search/SearchBar';
 import SearchEmpty from '@/components/search/SearchEmpty';

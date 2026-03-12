@@ -1,5 +1,5 @@
 import { Movie } from '@/types';
-import MovieCard from '@/components/MovieCard';
+import MovieCard from '@/components/home/MovieCard';
 
 interface Props {
   movies: Movie[];
