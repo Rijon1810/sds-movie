@@ -1,5 +1,5 @@
 import { getPopularMovies } from '@/lib/tmdb';
-import Hero from '@/components/home/Hero';
+import Hero from '@/components/home/hero/Hero';
 import PopularMovies from '@/components/home/PopularMovies';
 
 export default async function HomePage() {
