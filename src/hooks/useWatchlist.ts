@@ -21,7 +21,6 @@ export function useWatchlist() {
       const items = await getWatchlist();
       setWatchlist(items);
     } catch {
-      // silent — user stays on page
     } finally {
       setLoadingWatchlist(false);
     }
@@ -32,7 +31,6 @@ export function useWatchlist() {
       const items = await addAction(item);
       setWatchlist(items);
     } catch {
-      // silent
     }
   };
 
@@ -41,7 +39,6 @@ export function useWatchlist() {
       const items = await removeAction(id);
       setWatchlist(items);
     } catch {
-      // silent
     }
   };
 

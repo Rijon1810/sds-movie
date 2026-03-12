@@ -1,19 +1,15 @@
-import { User } from '@/types';
+import { User, WatchlistItem } from '@/types';
 
-// In-memory store (resets on server restart - mock behavior)
-// In production this would be a real database
 const users: User[] = [
   {
     id: '1',
     email: 'demo@example.com',
     name: 'Demo User',
-    password: '$2b$10$XK9gj4v.hzKUzQpOnkko2OaShXY4/HeTfoKbEPKKy1J1rqsvHjgZm', // demo123
+    password: '$2b$10$XK9gj4v.hzKUzQpOnkko2OaShXY4/HeTfoKbEPKKy1J1rqsvHjgZm',
   },
 ];
 
-// We keep a separate watchlist store: { [userId]: WatchlistItem[] }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const watchlists: Record<string, any[]> = {};
+const watchlists: Record<string, WatchlistItem[]> = {};
 
 export function getUsers(): User[] {
   return users;

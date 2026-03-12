@@ -26,7 +26,6 @@ export default function Navbar() {
     setMobileOpen(false);
   };
 
-  // Hide Watchlist link for guests
   const visibleLinks = NAV_LINKS.filter(
     (l) => l.href !== '/watchlist' || !!user
   );

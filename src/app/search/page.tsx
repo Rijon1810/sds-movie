@@ -26,7 +26,6 @@ export default function SearchPage() {
     if (user) fetchWatchlist();
   }, [user, fetchWatchlist]);
 
-  // Load popular on mount
   useEffect(() => {
     (async () => {
       setLoading(true);
@@ -35,7 +34,6 @@ export default function SearchPage() {
         setMovies(data.results ?? []);
         setTotalResults(data.total_results ?? 0);
       } catch {
-        // silent
       } finally {
         setLoading(false);
       }
