@@ -9,7 +9,7 @@ import SearchBar from '@/components/search/SearchBar';
 import SearchEmpty from '@/components/search/SearchEmpty';
 import { Movie } from '@/types';
 import { useAuth } from '@/context/AuthContext';
-import { useWatchlist } from '@/lib/useWatchlist';
+import { useWatchlist } from '@/hooks/useWatchlist';
 import { fetchPopularMovies, searchMovies } from '@/actions/movieActions';
 
 export default function SearchPage() {

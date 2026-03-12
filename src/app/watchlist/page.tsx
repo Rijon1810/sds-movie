@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { useWatchlist } from '@/lib/useWatchlist';
+import { useWatchlist } from '@/hooks/useWatchlist';
 import WatchlistHeader from '@/components/watchlist/WatchlistHeader';
 import WatchlistCard from '@/components/watchlist/WatchlistCard';
 import WatchlistEmpty from '@/components/watchlist/WatchlistEmpty';

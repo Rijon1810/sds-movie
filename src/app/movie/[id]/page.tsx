@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 import { Movie } from '@/types';
 import { useAuth } from '@/context/AuthContext';
-import { useWatchlist } from '@/lib/useWatchlist';
+import { useWatchlist } from '@/hooks/useWatchlist';
 import { fetchMovieById } from '@/actions/movieActions';
 import MovieBackdrop from '@/components/movie/MovieBackdrop';
 import MoviePoster from '@/components/movie/MoviePoster';
