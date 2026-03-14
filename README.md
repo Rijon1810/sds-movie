@@ -1,3 +1,29 @@
+# SDS Movie
+
+**SDS Movie** is a full-stack movie discovery web app where users can browse popular movies, search for any title, and maintain a personal watchlist. It features a complete JWT-based authentication system — users can sign up, log in, and their session is secured via an httpOnly cookie. Movie data is sourced in real time from the [TMDB API](https://www.themoviedb.org/), and every movie detail page displays rich information including backdrop, poster, genres, rating, runtime, and overview. The project is built with a clean, component-driven architecture using Next.js App Router, combining Server Components for fast data fetching with React Context and custom hooks for client-side interactivity.
+
+---
+
+## Demo Video
+
+[Watch the demo on Google Drive](https://drive.google.com/file/d/1MPXKQjNiN8cARYa10OOdVdEi-esnuavr/view?usp=sharing)
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Auth | JWT (jose) + bcrypt, httpOnly cookies |
+| Movie Data | TMDB API v3 |
+| State Management | React Context + custom hooks |
+| Database | In-memory mock DB (no external DB required) |
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
